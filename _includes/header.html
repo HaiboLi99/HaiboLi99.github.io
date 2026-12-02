@@ -1,11 +1,11 @@
 <!-- <nav class="navbar sticky-top navbar-expand-md navbar-dark bg-dark"> -->
 <nav class="navbar sticky-top navbar-expand-md site-navbar">
   <a class="navbar-brand" href="{{ site.url }}{{ site.baseurl }}/">
-    <img src="{{ site.url }}{{ site.baseurl }}/favicon.ico" width="20" height="20" style="margin-right:10px" class="d-inline-block align-top" alt="">
+    <img src="{{ '/images/favicon_32.png' | relative_url }}" width="20" height="20" style="margin-right:10px" class="d-inline-block align-top" alt="">
     <span style="font-size: 20px;">{{ site.title | escape }}</span>
   </a>
 
-  <button class="theme-toggle-btn d-md-none ml-auto mr-2" onclick="toggleTheme()">🌙</button>
+  <button class="theme-toggle-btn d-md-none ms-auto me-2" type="button" aria-label="Dark mode" aria-pressed="true">🌙</button>
 
   <button class="toggler navbar-toggler collapsed" type="button" data-bs-toggle="collapse"
     data-bs-target="#navbarColor02" aria-controls="navbarColor02" aria-expanded="false"
@@ -14,15 +14,15 @@
   </button>
 
   <div class="collapse navbar-collapse" id="navbarColor02">
-    <div class="navbar-nav mr-auto">
+    <div class="navbar-nav me-auto">
       <a class="nav-item nav-link" href="{{ site.url }}{{ site.baseurl }}/">Home</a>
       {% for page in site.nav_pages %}
         <a class="nav-item nav-link" href="{{ site.url }}{{ site.baseurl }}/{{page.name}}">{{page.name | capitalize }}</a>
       {% endfor %}
     </div>
 
-    <div class="navbar-nav ml-auto d-none d-md-flex">
-      <button class="theme-toggle-btn" onclick="toggleTheme()">🌙</button>
+    <div class="navbar-nav ms-auto d-none d-md-flex">
+      <button class="theme-toggle-btn" type="button" aria-label="Dark mode" aria-pressed="true">🌙</button>
     </div>
   </div>
 </nav>

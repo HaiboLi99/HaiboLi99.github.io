@@ -1,6 +1,7 @@
 ---
 title: "Team"
 layout: gridlay
+published: false
 sitemap: false
 permalink: /team/
 ---

@@ -1,0 +1,22 @@
+<div id="giscus"></div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const client = document.createElement('script');
+    client.src = 'https://giscus.app/client.js';
+    client.async = true;
+    client.crossOrigin = 'anonymous';
+    Object.assign(client.dataset, {
+      repo: 'HaiboLi99/HaiboLi99.github.io',
+      repoId: 'R_kgDOM8FoEQ',
+      category: 'General',
+      categoryId: 'DIC_kwDOM8FoEc4CuKwY',
+      mapping: 'pathname',
+      reactionsEnabled: '1',
+      emitMetadata: '0',
+      inputPosition: 'bottom',
+      lang: 'en',
+      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light_tritanopia'
+    });
+    document.getElementById('giscus').appendChild(client);
+  });
+</script>

@@ -1,24 +1,6 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <!-- 优先设置主题，防止闪烁 -->
-    <script>
-      (function () {
-        try {
-          const saved = localStorage.getItem('theme');
-          const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-          const theme = saved || (prefersLight ? 'light' : 'dark');
-          document.documentElement.classList.add(theme + '-theme');
-          document.body.classList.add(theme + '-theme');
-        } catch (e) {
-          document.documentElement.classList.add('dark-theme');
-          document.body.classList.add('dark-theme');
-        }
-      })();
-    </script>
-
-    {% include head.html %}
-  </head>
+<html lang="en" data-theme="dark">
+  {% include head.html %}
 
   <body>
     <!-- Flexbox 根容器 -->
@@ -39,36 +21,5 @@
       {% include footer.html %}
     </div>
 
-    <!-- 主题切换按钮逻辑（支持多个按钮） -->
-    <script>
-      function updateThemeIcon() {
-        const btns = document.querySelectorAll('.theme-toggle-btn');
-        const isDark = document.body.classList.contains('dark-theme');
-        btns.forEach(btn => btn.textContent = isDark ? '🌙' : '☀️');
-      }
-
-      function toggleTheme() {
-        const body = document.body;
-        const isDark = body.classList.contains('dark-theme');
-        body.classList.toggle('dark-theme', !isDark);
-        body.classList.toggle('light-theme', isDark);
-        localStorage.setItem('theme', isDark ? 'light' : 'dark');
-        updateThemeIcon();
-
-        // for adding comments ===
-        const iframe = document.querySelector('iframe.giscus-frame');
-        const newTheme = isDark ? 'light_tritanopia' : 'dark';
-        if (iframe) {
-          iframe.contentWindow.postMessage(
-            { giscus: { setConfig: { theme: newTheme } } },
-            'https://giscus.app'
-          );
-        } else {
-          insertGiscus(newTheme);
-        }
-      }
-
-      document.addEventListener('DOMContentLoaded', updateThemeIcon);
-    </script>
   </body>
 </html>

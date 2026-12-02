@@ -11,7 +11,6 @@ img {
 
 .navbar {
   margin-bottom: 10px;
-  border-bottom: 2px solid var(--secondary);
   padding-top: 0.3rem;   
   padding-bottom: 0.3rem;
 }
@@ -21,6 +20,62 @@ img {
     margin-bottom: 5px;
 }
 
+.publication-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.35rem;
+}
+
+// Preserve the publication buttons' established colors with Bootstrap 5 states.
+@mixin publication-button-colors($base, $hover, $hover-border, $active, $active-border) {
+  @include button-variant($base, $base,
+    $color: #fff,
+    $hover-background: $hover,
+    $hover-border: $hover-border,
+    $hover-color: #fff,
+    $active-background: $active,
+    $active-border: $active-border,
+    $active-color: #fff,
+    $disabled-color: #fff
+  );
+}
+
+.publication-actions .btn-primary {
+  @include publication-button-colors(#375a7f, #2b4764, #28415b, #28415b, #243a53);
+}
+
+.publication-actions .btn-success {
+  @include publication-button-colors(#00bc8c, #009670, #008966, #008966, #007c5d);
+}
+
+.publication-actions .btn-danger {
+  @include publication-button-colors(#e74c3c, #e12e1c, #d62c1a, #d62c1a, #ca2a19);
+}
+
+.publication-actions .btn-warning {
+  @include publication-button-colors(#f39c12, #d4860b, #c87f0a, #c87f0a, #bc770a);
+}
+
+.bibliography .text-justify {
+  text-align: justify;
+}
+
+.publication-details :is(pre, .publication-abstract-text) {
+    background-color: var(--site-bg);
+    color: var(--site-text);
+    border: 1px solid var(--site-panel-border);
+    border-radius: 5px;
+    padding: 10px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.publication-abstract-text {
+  margin-bottom: 1rem;
+  font-family: var(--bs-font-monospace);
+  font-size: 0.875em;
+}
+
 .container-footer {
   margin-right: auto;
   margin-left: auto;
@@ -28,59 +83,8 @@ img {
   padding-right: 20px;
 }
 
-.well-collapse {
-  padding-left:  10px;
-  padding-right: 10px;
-  padding-top:   10px;
-  padding-bottom: 4px;
-  border-radius:  7px;
-  min-height:     1px;
-  margin-top:    15px;
-  color: black;
-  background-color: var(--gray);
-  border: 2px solid var(--gray-dark);
-  blockquote {
-    border-color: var(--gray-dark);
-    border-color: rgba(0,0,0,.15);
-  }
-}
-
-.embed-container-home {
-  position: relative;
-  padding: 0px;
-  margin: 0px;
-  // width: 435px;
-  // height: 150px;
-  overflow: hidden;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-image: url($baseurl + "/images/thumbs/3dtrain.jpeg");
-}
-
-.embed-container {
-  position: relative;
-  padding: 0px;
-  margin: 0px;
-  width: 175px;
-  overflow: hidden;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.embed-container-spleen {
-  height: 155px;
-  background-image: url($baseurl + "/images/thumbs/spleen.jpg");
-}
-
-.embed-container-leuk {
-  height: 112px;
-  background-image: url($baseurl + "/images/thumbs/spleen.jpg");
-}
-
 .MathJax_ref {
-  fill: #00bc8c!important;
+  fill: var(--site-link) !important;
 }
 
 // 移动端

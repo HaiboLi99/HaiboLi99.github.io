@@ -6,7 +6,6 @@ slugs:
     - Matern-kernel
     - inversion
     - entropy-fano
-    # - Trace-class
 
 
   # others

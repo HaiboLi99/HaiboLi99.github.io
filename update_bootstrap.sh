@@ -1,26 +1,45 @@
-#! /bin/sh
+#!/bin/sh
+set -eu
 
-# A useful script to download the latest version of bootstrap and jquery
+# Refresh the vendored Sass and JS from the same Bootstrap version in package.json.
+cd "$(dirname "$0")"
+version=$(node -p 'require("./package.json").dependencies.bootstrap')
+package_dir=.bootstrap-update
+mkdir "$package_dir"
 
-# rm -rf node_modules package-lock.json
-mkdir node_modules
-# bBootstrap 5 is designed to be used without jQuery
-npm install bootstrap@5
+restore_previous_version() {
+  for target in _sass/bootstrap assets/javascript/bootstrap; do
+    backup="$package_dir/previous/$target"
+    if [ -d "$backup" ]; then
+      rm -rf "$target" && mv "$backup" "$target" || return 1
+    fi
+  done
+  rm -rf "$package_dir"
+}
 
-rm -rf _sass/bootstrap
-mkdir -p _sass/bootstrap
-cp -r node_modules/bootstrap/scss/* _sass/bootstrap
-touch _sass/bootstrap/__DO_NOT_MODIFY
+trap restore_previous_version EXIT
+trap 'exit 1' HUP INT TERM
 
-rm -rf assets/javascript/bootstrap
-mkdir -p assets/javascript/bootstrap
-cp node_modules/bootstrap/dist/js/bootstrap.bundle.min.* assets/javascript/bootstrap/
-touch assets/javascript/bootstrap/__DO_NOT_MODIFY
+archive=$(npm pack --silent --ignore-scripts --pack-destination "$package_dir" "bootstrap@$version")
+tar -xzf "$package_dir/$archive" -C "$package_dir"
 
-# popper stuff
-rm -rf assets/javascript/popper
-mkdir -p assets/javascript/popper
-cp -r node_modules/@popperjs/core/* assets/javascript/popper/
-touch assets/javascript/popper/__DO_NOT_MODIFY
+scss_source="$package_dir/package/scss"
+bundle_source="$package_dir/package/dist/js/bootstrap.bundle.min.js"
+test -s "$scss_source/bootstrap.scss"
+test -s "$bundle_source"
+test -s "$bundle_source.map"
 
-rm -rf node_modules package-lock.json
+runtime_dir="$package_dir/runtime"
+mkdir "$runtime_dir"
+cp "$bundle_source" "$bundle_source.map" "$runtime_dir/"
+touch "$scss_source/__DO_NOT_MODIFY" "$runtime_dir/__DO_NOT_MODIFY"
+
+# The bundle includes Popper and does not require a separate jQuery script.
+mkdir -p "$package_dir/previous/_sass" "$package_dir/previous/assets/javascript"
+mv _sass/bootstrap "$package_dir/previous/_sass/"
+mv assets/javascript/bootstrap "$package_dir/previous/assets/javascript/"
+mv "$scss_source" _sass/bootstrap
+mv "$runtime_dir" assets/javascript/bootstrap
+
+trap - EXIT
+rm -rf "$package_dir"

@@ -1,6 +1,7 @@
 ---
 title: "Talks"
 layout: gridlay
+published: false
 sitemap: false
 permalink: /talks/
 ---

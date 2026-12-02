@@ -1,6 +1,7 @@
 ---
 title: "Software"
 layout: gridlay
+published: false
 sitemap: false
 permalink: /software/
 ---

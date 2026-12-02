@@ -2,12 +2,27 @@
 # Only the main Sass file needs front matter (the dashes are enough)
 ---
 
-$baseurl: "{{ site.url }}{{ site.baseurl }}";
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap");
 
-// 样式依赖引入
+// Keep the site's typography and grid measurements in Bootstrap 5.
+$font-family-sans-serif: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+$font-size-base: 0.9375rem;
+$enable-rfs: false;
+$h1-font-size: 3rem;
+$h2-font-size: 2.5rem;
+$h3-font-size: 2rem;
+$small-font-size: 0.8em;
+$code-font-size: 0.875em;
+$code-color: #e83e8c;
+$grid-gutter-width: 30px;
+$navbar-padding-x: 1rem;
+$navbar-toggler-focus-width: 0.25rem;
+$border-radius: 0.25rem;
+$border-radius-sm: 0.2rem;
+$btn-focus-width: 0.2rem;
+$link-hover-decoration: underline;
+
 @import "bootstrap/bootstrap";
-@import "bootstrap-4-jekyll/bootstrap-4-jekyll";
-@import "bootstrap";
 @import "SHB_css";
 
 
@@ -25,6 +40,11 @@ $baseurl: "{{ site.url }}{{ site.baseurl }}";
   font-size: 18px;
 }
 
+// Posts and the 404 message sit directly in the outer row and keep their 12px inset.
+.content > .container-fluid > .row > :is(article, p) {
+  padding-inline: 0.75rem;
+}
+
 .navbar-nav .nav-link {
   font-size: 18px;
   font-weight: 500;
@@ -37,7 +57,7 @@ $baseurl: "{{ site.url }}{{ site.baseurl }}";
 // 页脚容器
 // ============================
 .container-footer {
-  border-top: 2px solid #444;
+  border-top: 2px solid var(--site-divider);
   margin-top: 3px;
   margin-right: auto;
   margin-left: auto;
@@ -45,8 +65,8 @@ $baseurl: "{{ site.url }}{{ site.baseurl }}";
   width: 100%;
   padding-top: 5px;
   padding-left: 20px;
-  background-color: inherit;
-  color: inherit;
+  background-color: var(--site-panel-bg);
+  color: var(--site-text);
 }
 
 // 让 .site-wrapper 占满全高，便于 sticky footer 工作
@@ -70,13 +90,6 @@ $baseurl: "{{ site.url }}{{ site.baseurl }}";
   margin-top: -25px;
   padding: 5px 0;
   color: inherit;
-}
-
-/* 亮色主题底栏 */
-body.light-theme .container-footer {
-  background-color: #f9f5f5;
-  color: #4a4a4a;
-  border-top: 2px solid #ccc;
 }
 
 // 主页标志图片与名字同样高度
@@ -115,220 +128,124 @@ body.light-theme .container-footer {
 // 明暗模式变量定义
 // ============================
 :root {
-  --bg-color-dark: #1e1e1e;
-  --text-color-dark: #ffffff; 
-  --bg-color-light: #f8f6f1;
-  --text-color-light: #000000;
+  color-scheme: dark;
+  --site-bg: #262626;
+  --site-text: #fff;
+  --site-panel-bg: #3b3b3b;
+  --site-panel-border: #444;
+  --site-divider: #444;
+  --site-nav-text: #bbb;
+  --site-link: #63c2a7;
+  --site-link-hover: #92dfcb;
+  --site-resource-link: #22c1c1;
+  --site-resource-link-hover: #8de0e0;
+}
 
-  --footer-bg-dark: #333;
-  --footer-bg-light: #faf9f7;
+:root[data-theme="light"] {
+  color-scheme: light;
+  --site-bg: #f8f6f1;
+  --site-text: #000;
+  --site-panel-bg: #fefefe;
+  --site-panel-border: #e3e2de;
+  --site-divider: #ccc;
+  --site-nav-text: #4a4a4a;
+  --site-link: #1a7a6d;
+  --site-link-hover: #185a51;
+  --site-resource-link: #126886;
+  --site-resource-link-hover: #084e66;
 }
 
 // ============================
 // 主题样式定义
 // ============================
 
-body.dark-theme {
-  background-color: var(--bg-color-dark);
-  color: var(--text-color-dark);
-}
-
-body.dark-theme .container,
-body.dark-theme .jumbotron,
-body.dark-theme .card,
-body.dark-theme .navbar,
-body.dark-theme .container-footer {
-  background-color: var(--bg-color-dark);
-  color: var(--text-color-dark);
-}
-
-body.dark-theme .container-footer {
-  background-color: var(--footer-bg-dark);
-  color: var(--text-color-dark);
-}
-
-body.light-theme {
-  background-color: var(--bg-color-light);
-  color: var(--text-color-light);
-}
-
-body.light-theme .container,
-body.light-theme .jumbotron,
-body.light-theme .card,
-body.light-theme .navbar,
-body.light-theme .container-footer {
-  background-color: var(--bg-color-light);
-  color: var(--text-color-light);
-}
-
-body.light-theme .container-footer {
-  background-color: var(--footer-bg-light);
-  color: var(--text-color-light);
+body,
+.container,
+.card {
+  background-color: var(--site-bg);
+  color: var(--site-text);
 }
 
 // ============================
 // 链接样式
 // ============================
 a {
-  color: inherit;
+  color: var(--site-link);
   text-decoration: none;
 }
 
+a:hover,
+a:focus-visible {
+  color: var(--site-link-hover);
+}
+
 a:hover {
-  opacity: 1;
+  text-decoration: underline;
+}
+
+.site-wrapper :is(a, button):not(.btn):focus-visible {
+  outline: 2px solid var(--site-link);
+  outline-offset: 3px;
 }
 
 // ============================
 // Jumbotron 特定背景和边框（突出方块感）
 // ============================
 .jumbotron {
+  background-color: var(--site-panel-bg);
+  border: 1px solid var(--site-panel-border);
   border-radius: 10px;
   padding: 10px 10px 1px 10px;  // 上右下左，
   margin-bottom: 10px;           
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-body.dark-theme .jumbotron {
-  background-color: #333;  
-  border: 1px solid #444;
-}
-
-body.light-theme .jumbotron {
-  background-color: #faf9f7;  
-  border: 1px solid #e3e2de;
-}
-
-
-// ============================
-// 明暗主题链接颜色设置（绿色）
-// ============================
-body.dark-theme a { 
-  color: #3aa88b;   
-}
-
-body.dark-theme a:hover {
-  color: #1ccca0; 
-}
-
-body.light-theme a {
-  color: #1a7a6d;  
-}
-
-body.light-theme a:hover {
-  color: #185a51;  
-}
-
-// setting for links
-a font.resource-link {
-  font-size: 0.8em; 
-  text-decoration: none;
+// 首页资源链接
+.resource-link {
+  color: var(--site-resource-link);
+  font-size: 0.8em;
   transition: color 0.2s ease;
 }
 
-/* 暗色主题 */
-body.dark-theme a font.resource-link {
-  color: #22c1c1;
-}
-body.dark-theme a:hover font.resource-link {
-  color: #06f0f0;
-  text-decoration: underline;
-}
-
-/* 亮色主题 */
-body.light-theme a font.resource-link {
-  color: #2894bef9;  
-}
-body.light-theme a:hover font.resource-link {
-  color: #086082f9;  
-  text-decoration: underline;
+.resource-link:hover,
+.resource-link:focus-visible {
+  color: var(--site-resource-link-hover);
 }
 
 // ============================
 // 明/亮色主题下的 navbar 样式覆盖
 // ============================
-body.light-theme .site-navbar .navbar-toggler-icon {
+html[data-theme="light"] .site-navbar .navbar-toggler-icon {
   background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(0,0,0,0.8)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
   background-size: 1.5rem 1.5rem;
 }
-body.dark-theme .site-navbar .navbar-toggler-icon {
+html[data-theme="dark"] .site-navbar .navbar-toggler-icon {
   background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,255,255,0.8)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
   background-size: 1.5rem 1.5rem;
 }
-body.dark-theme .site-navbar .navbar-toggler,
-body.light-theme .site-navbar .navbar-toggler {
+.site-navbar .navbar-toggler {
   border: none !important;
 }
 
-body.dark-theme .site-navbar {
-  background-color: #333 !important;
-  color: #f0f0f0 !important;
-  .nav-link,
-  .navbar-text,
-  .btn {
-    color: #bbbbbb !important;
-    transition: color 0.3s ease, font-weight 0.3s ease;
+.site-navbar {
+  background-color: var(--site-panel-bg);
+  border-bottom: 2px solid var(--site-divider);
+  color: var(--site-nav-text);
+
+  .nav-link {
+    color: var(--site-nav-text);
+    transition: color 0.3s ease;
   }
 
   .nav-link:hover,
-  .navbar-text:hover,
-  .btn:hover {
-    color: #ffffff !important;
-    font-weight: 500; 
-    text-shadow: 0 0 0.5px rgba(255, 255, 255, 1);
+  .nav-link:focus-visible,
+  .navbar-brand {
+    color: var(--site-text);
   }
 
-  .btn-outline-light {
-    border-color: #bbbbbb !important;
-    color: #bbbbbb !important;
-    transition: color 0.3s ease, background-color 0.3s ease;
-  }
-
-  .btn-outline-light:hover {
-    background-color: #bbbbbb !important;
-    color: #000000 !important;
-  }
-
-  .navbar-brand span {
-    color: #ffffff !important;
+  .navbar-brand {
     font-weight: 600;
   }
-}
-
-body.light-theme .site-navbar {
-  background-color: #faf9f7 !important;
-  color: #4a4a4a !important;
-  .nav-link,
-  .navbar-text,
-  .btn {
-    color: #4a4a4a !important;
-    transition: color 0.3s ease;  
-  }
-
-  .nav-link:hover,
-  .navbar-text:hover,
-  .btn:hover {
-    font-weight: 500;
-    color: #000000 !important;    
-    text-shadow: 0 0 0.5px rgba(0, 0, 0, 1);
-  }
-
-  .btn-outline-light {
-    border-color: #4a4a4a !important;
-    color: #4a4a4a !important;
-    transition: color 0.1s ease, background-color 0.3s ease; 
-  }
-
-  .btn-outline-light:hover {
-    background-color: #4a4a4a !important; 
-    color: #ffffff !important;
-  }
-
-  .navbar-brand span {
-    color: #000000 !important;   
-    font-weight: 600;            
-  }
-  border: none;
-  border-bottom: 2px solid #ccc; 
 }
 
 h3 {

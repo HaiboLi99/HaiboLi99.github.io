@@ -102,11 +102,41 @@ scholar:
   bibliography_list_attributes:
     reversed: "reversed"
 
+defaults:
+  - scope:
+      path: "_posts/*.html"
+      type: posts
+    values:
+      mathjax: true
+  # Keep the generated Trace class draft unpublished, including after LaTeXML regeneration.
+  - scope:
+      path: "_posts/2026-04-26-Trace-class.html"
+      type: posts
+    values:
+      published: false
+      sitemap: false
+  - scope:
+      path: "googleceb0c21142ceffd7.html"
+    values:
+      sitemap: false
+
+giscus_posts:
+  - molecular-dynamics
+  - operator-bernstein
+  - Matern-kernel
+  - inversion
+  - entropy-fano
+
 exclude:
+  - "-"
+  - bin
   - posts_src
+  - papers/example_proceeding.pdf
   - Gemfile
   - Gemfile.lock
-  - update_boostrap.sh
-  - switch_theme.sh
+  - README.md
+  - package.json
+  - package-lock.json
+  - update_bootstrap.sh
   - tags
   - Rakefile

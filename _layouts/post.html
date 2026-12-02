@@ -26,5 +26,7 @@ layout: default
     {{ content }}
   </div>
 
-  <div id="giscus"></div> <!--for adding comments-->
+  {% if site.giscus_posts contains page.slug %}
+    {% include giscus.html %}
+  {% endif %}
 </article>
