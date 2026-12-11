@@ -30,7 +30,8 @@ contact: >
 # Pages shown in navbar
 nav_pages:
   - name: about
-  - name: research
+  - path: /research/
+    label: Research
   - name: publications
   # - name: talks
   - name: teaching

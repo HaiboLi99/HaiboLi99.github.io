@@ -11,6 +11,9 @@
   
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/latexml-blog.css' | relative_url }}">
+  {% if page.stylesheet %}
+  <link rel="stylesheet" href="{{ page.stylesheet | relative_url }}">
+  {% endif %}
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
 
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon_32.png?v=1' | relative_url }}">

@@ -1,0 +1,79 @@
+<figure class="landscape-map">
+  <div class="landscape-map-scroll" role="region" aria-label="Research map" tabindex="0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 530" role="group" aria-labelledby="landscape-map-title" aria-describedby="landscape-map-description">
+      <title id="landscape-map-title">Research areas and their connections</title>
+      <desc id="landscape-map-description">Inverse Problems, Numerical Linear Algebra, and Scientific Machine Learning form a triangle around a shared goal of stable and scalable inference from data. Each edge represents a theme connecting two of the research areas.</desc>
+      <defs>
+        <marker id="landscape-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse">
+          <path class="map-arrow" d="M0 0 L7 3.5 L0 7 Z" />
+        </marker>
+      </defs>
+
+      <g class="map-objective" text-anchor="middle">
+        <circle cx="540" cy="280" r="105" />
+        <text class="map-goal" x="540" y="260">Stable &amp; scalable</text>
+        <text class="map-goal" x="540" y="290">inference from data</text>
+        <text class="map-detail" x="540" y="320">Theory · Algorithms · Learning</text>
+      </g>
+
+      <g class="map-node landscape-inverse" role="group" aria-label="Inverse Problems">
+        <rect class="map-card" x="350" y="30" width="380" height="126" rx="14" />
+        <g text-anchor="middle">
+          <text class="map-label" x="540" y="57">CORE MATHEMATICAL PROBLEMS</text>
+          <text class="map-area-title" x="540" y="94">Inverse Problems</text>
+          <text class="map-detail" x="540" y="121">Function reconstruction &amp; ill-posedness</text>
+          <text class="map-detail" x="540" y="142">Regularization · Bayesian posterior · Uncertainty</text>
+        </g>
+      </g>
+
+      <g class="map-node landscape-linear-algebra" role="group" aria-label="Numerical Linear Algebra">
+        <rect class="map-card" x="25" y="375" width="360" height="135" rx="14" />
+        <g text-anchor="middle">
+          <text class="map-label" x="205" y="402">COMPUTATIONAL BASIS</text>
+          <text class="map-area-title" x="205" y="438">Numerical Linear Algebra</text>
+          <text class="map-detail" x="205" y="465">Matrix &amp; spectral structures</text>
+          <text class="map-detail" x="205" y="488">Krylov methods · Linear solvers · GSVD</text>
+        </g>
+      </g>
+
+      <g class="map-node landscape-sciml" role="group" aria-label="Scientific Machine Learning">
+        <rect class="map-card" x="695" y="375" width="360" height="135" rx="14" />
+        <g text-anchor="middle">
+          <text class="map-label" x="875" y="402">DATA-DRIVEN SCIENTIFIC DISCOVERY</text>
+          <text class="map-area-title" x="875" y="438">Scientific Machine Learning</text>
+          <text class="map-detail" x="875" y="465">Learning operators &amp; dynamics from data</text>
+          <text class="map-detail" x="875" y="488">Kernel methods · Uncertainty · Active learning</text>
+        </g>
+      </g>
+
+      <g class="map-edge landscape-inverse" role="group" aria-label="Efficient Regularization and UQ, connecting Inverse Problems and Numerical Linear Algebra">
+        <path class="map-connection" d="M340 145 C270 175 214 251 205 368" marker-start="url(#landscape-arrow)" marker-end="url(#landscape-arrow)" />
+        <rect class="map-card" x="38" y="210" width="320" height="87" rx="10" />
+        <g text-anchor="middle">
+          <text class="map-edge-title" x="198" y="235">Efficient Regularization and UQ</text>
+          <text class="map-detail" x="198" y="259">Subspace projection regularization</text>
+          <text class="map-detail" x="198" y="281">gGKB · Projected Newton · Posterior reduction</text>
+        </g>
+      </g>
+
+      <g class="map-edge landscape-sciml" role="group" aria-label="Learning as an Inverse Problem, connecting Inverse Problems and Scientific Machine Learning">
+        <path class="map-connection" d="M740 145 C810 175 866 251 875 368" marker-start="url(#landscape-arrow)" marker-end="url(#landscape-arrow)" />
+        <rect class="map-card" x="722" y="210" width="320" height="87" rx="10" />
+        <g text-anchor="middle">
+          <text class="map-edge-title" x="882" y="235">Learning as an Inverse Problem</text>
+          <text class="map-detail" x="882" y="259">Data-adaptive function spaces</text>
+          <text class="map-detail" x="882" y="281">RKHS regularization · Operator learning</text>
+        </g>
+      </g>
+
+      <g class="map-edge landscape-linear-algebra" role="group" aria-label="Scalable Learning Algorithms, connecting Numerical Linear Algebra and Scientific Machine Learning">
+        <path class="map-connection" d="M392 456 H688" marker-start="url(#landscape-arrow)" marker-end="url(#landscape-arrow)" />
+        <rect class="map-card" x="403" y="419" width="274" height="78" rx="10" />
+        <g text-anchor="middle">
+          <text class="map-edge-title" x="540" y="449">Scalable Learning Algorithms</text>
+          <text class="map-detail" x="540" y="475">Iterative methods · Low-rank approximation</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</figure>

@@ -1,0 +1,51 @@
+---
+title: Research
+layout: gridlay
+permalink: /research/
+stylesheet: /assets/research-landscape.css
+scholar:
+  bibliography_list_attributes: {}
+  bibliography_list_tag: ul
+  bibliography_template: >-
+    {% if entry.doi and entry.doi != empty %}
+      <a href="https://doi.org/{{ entry.doi | escape }}">{{ entry.title | escape }}</a>
+    {% elsif entry.eprint and entry.archiveprefix == 'arXiv' %}
+      <a href="https://arxiv.org/abs/{{ entry.eprint | escape }}">{{ entry.title | escape }}</a>
+    {% else %}
+      {{ entry.title | escape }}
+    {% endif %}
+    <span class="landscape-venue">{{ entry.journal | default: entry.archiveprefix | escape }}, {{ entry.year | escape }}</span>
+---
+
+<div class="research-landscape">
+  <header class="landscape-intro">
+    <h2>Research Landscape</h2>
+    <p>My research focuses on the mathematical foundations of inverse problems and learning problems and on scalable algorithms for solving them. I exploit problem structure to develop efficient regularization and uncertainty quantification (UQ) methods, and investigate how these ideas can guide the design of stable, efficient algorithms for scientific machine learning and data science.</p>
+  </header>
+
+  {% include research-landscape-map.html %}
+
+  <section class="landscape-section" aria-labelledby="landscape-themes">
+    <h2 id="landscape-themes">Research Themes</h2>
+    <article class="landscape-theme landscape-inverse" id="inverse-computation" tabindex="-1">
+      <h3>Efficient Regularization and UQ</h3>
+      <p>We develop efficient methods for regularization and uncertainty quantification in large-scale inverse problems by exploiting operator structure and spectral information while drawing on matrix computation techniques.</p>
+      {% nocite li2024preconditioned li2024projected li2026data %}
+      {% bibliography --cited_in_order --clear %}
+    </article>
+
+    <article class="landscape-theme landscape-sciml" id="inverse-learning" tabindex="-1">
+      <h3>Learning as an Inverse Problem</h3>
+      <p>We study the recovery of unknown operators or governing dynamics from noisy observations. Many learning tasks can be formulated as inverse problems, for which we develop regularization methods to address ill-posedness.</p>
+      {% nocite li2024scalable li2025rkhsODE li2025auto %}
+      {% bibliography --cited_in_order --clear %}
+    </article>
+
+    <article class="landscape-theme landscape-linear-algebra" id="scalable-learning" tabindex="-1">
+      <h3>Scalable Learning Algorithms</h3>
+      <p>We incorporate physical information and use model reduction and iterative methods to develop reliable, scalable algorithms for scientific machine learning.</p>
+      {% nocite li2023alkpu li2025auto %}
+      {% bibliography --cited_in_order --clear %}
+    </article>
+  </section>
+</div>

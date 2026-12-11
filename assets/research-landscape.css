@@ -1,0 +1,250 @@
+.research-landscape {
+  --map-ink: #e2e8f0;
+  --map-muted: #a0aec0;
+  --map-line: #56616f;
+  --map-objective-bg: #20252d;
+  --map-blue: #8bb3dd;
+  --map-blue-ink: #a6c9ef;
+  --map-blue-bg: #25374b;
+  --map-green: #81baa8;
+  --map-green-ink: #9dd4c2;
+  --map-green-bg: #233c36;
+  --map-gold: #d5b17a;
+  --map-gold-ink: #e5c697;
+  --map-gold-bg: #3c3224;
+
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3vw, 2.75rem) 2.5rem;
+  max-width: 66rem;
+}
+
+:root[data-theme="light"] .research-landscape {
+  --map-ink: #334155;
+  --map-muted: #536477;
+  --map-line: #b2bcc8;
+  --map-objective-bg: #f8fafc;
+  --map-blue: #507da9;
+  --map-blue-ink: #315d89;
+  --map-blue-bg: #e6eef7;
+  --map-green: #438575;
+  --map-green-ink: #306e5d;
+  --map-green-bg: #e5f1ec;
+  --map-gold: #ad8244;
+  --map-gold-ink: #785524;
+  --map-gold-bg: #f8efdf;
+}
+
+.landscape-inverse {
+  --landscape-accent: var(--map-blue);
+  --landscape-accent-ink: var(--map-blue-ink);
+  --landscape-accent-bg: var(--map-blue-bg);
+}
+
+.landscape-linear-algebra {
+  --landscape-accent: var(--map-green);
+  --landscape-accent-ink: var(--map-green-ink);
+  --landscape-accent-bg: var(--map-green-bg);
+}
+
+.landscape-sciml {
+  --landscape-accent: var(--map-gold);
+  --landscape-accent-ink: var(--map-gold-ink);
+  --landscape-accent-bg: var(--map-gold-bg);
+}
+
+.landscape-intro > p,
+.landscape-theme > p:not(.landscape-pair) {
+  color: var(--map-ink);
+  font-size: inherit;
+  line-height: 1.6;
+}
+
+.landscape-map {
+  margin: 0;
+}
+
+.landscape-map-scroll {
+  overflow-x: auto;
+}
+
+.landscape-map-scroll:focus-visible {
+  outline: 2px solid var(--site-link);
+  outline-offset: -2px;
+}
+
+.landscape-map svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+
+.landscape-map text {
+  fill: var(--map-ink);
+  pointer-events: none;
+}
+
+.landscape-map .map-label {
+  fill: var(--map-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.35px;
+}
+
+.landscape-map .map-goal {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.landscape-map .map-detail {
+  fill: var(--map-muted);
+  font-size: 14px;
+}
+
+.landscape-map .map-objective circle {
+  fill: var(--map-objective-bg);
+  stroke: var(--map-line);
+  stroke-dasharray: 3 5;
+  stroke-width: 1.5;
+}
+
+.landscape-map .map-area-title {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.landscape-map .map-edge-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.landscape-map .map-edge .map-detail {
+  font-size: 13px;
+}
+
+.landscape-map .map-node :is(.map-label, .map-area-title),
+.landscape-map .map-edge-title {
+  fill: var(--landscape-accent-ink);
+}
+
+.landscape-map .map-node .map-card {
+  fill: var(--landscape-accent-bg);
+  stroke: var(--landscape-accent);
+  stroke-width: 1.5;
+}
+
+.landscape-map .map-edge .map-card {
+  fill: var(--site-panel-bg);
+  stroke: var(--map-line);
+  stroke-width: 1.5;
+}
+
+.landscape-map .map-connection {
+  fill: none;
+  stroke: var(--map-line);
+  stroke-width: 2;
+}
+
+.landscape-map .map-arrow {
+  fill: var(--map-line);
+}
+
+.landscape-map figcaption {
+  color: var(--map-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.landscape-scroll-hint {
+  display: none;
+}
+
+.landscape-section {
+  margin-top: 2.6rem;
+}
+
+.landscape-intro h2,
+.landscape-section h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 700;
+}
+
+.landscape-section h3 {
+  margin-bottom: 0.65rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.landscape-section h4 {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.landscape-theme {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--site-divider);
+}
+
+.landscape-pair {
+  margin-bottom: 0.35rem;
+  color: var(--landscape-accent-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.research-landscape .bibliography {
+  margin-bottom: 0;
+  padding-left: 1.2em;
+  font-size: 0.95rem;
+}
+
+.research-landscape .bibliography li + li {
+  margin-top: 0.65rem;
+}
+
+.landscape-venue {
+  display: block;
+  color: var(--map-muted);
+  font-size: 0.85rem;
+}
+
+.landscape-areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.landscape-area {
+  padding: 1rem;
+  border: 1px solid var(--site-panel-border);
+  border-top: 3px solid var(--landscape-accent);
+  border-radius: 0.5rem;
+  background: var(--site-panel-bg);
+  font-size: 1rem;
+}
+
+.landscape-area > a {
+  display: inline-block;
+  margin-top: 0.75rem;
+}
+
+.landscape-theme,
+.landscape-area {
+  scroll-margin-top: 5.75rem;
+}
+
+.landscape-publications {
+  margin: 1.5rem 0 0;
+}
+
+@media (max-width: 800px) {
+  .landscape-scroll-hint {
+    display: block;
+  }
+
+  .landscape-areas {
+    grid-template-columns: 1fr;
+  }
+}

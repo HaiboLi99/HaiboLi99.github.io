@@ -16,8 +16,10 @@
   <div class="collapse navbar-collapse" id="navbarColor02">
     <div class="navbar-nav me-auto">
       <a class="nav-item nav-link" href="{{ site.url }}{{ site.baseurl }}/">Home</a>
-      {% for page in site.nav_pages %}
-        <a class="nav-item nav-link" href="{{ site.url }}{{ site.baseurl }}/{{page.name}}">{{page.name | capitalize }}</a>
+      {% for nav_page in site.nav_pages %}
+        {% assign nav_path = nav_page.name | prepend: '/' %}
+        {% assign nav_label = nav_page.name | capitalize %}
+        <a class="nav-item nav-link" href="{{ nav_page.path | default: nav_path | absolute_url }}"{% if nav_page.path == page.url %} aria-current="page"{% endif %}>{{ nav_page.label | default: nav_label | escape }}</a>
       {% endfor %}
     </div>
 
